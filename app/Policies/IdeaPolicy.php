@@ -1,0 +1,25 @@
+<?php
+
+namespace App\Policies;
+
+use App\Models\Idea;
+use App\Models\User;
+
+class IdeaPolicy
+{
+    /**
+     * Determine whether the user can update the model.
+     */
+    public function update(User $user, Idea $idea): bool
+    {
+        return $user->id === $idea->user_id && $idea->status === 'Soumise';
+    }
+
+    /**
+     * Determine whether the user can delete the model.
+     */
+    public function delete(User $user, Idea $idea): bool
+    {
+        return $user->id === $idea->user_id && $idea->status === 'Soumise';
+    }
+}
