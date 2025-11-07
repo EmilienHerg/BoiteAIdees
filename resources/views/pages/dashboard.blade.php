@@ -34,10 +34,10 @@
                 </tr>
 
                 @foreach ($ideas as $idea)
-                    <tr>
+                    <tr class="">
                         <td scope="row">{{ $idea->title }}</td>
                         <td>{{ $idea->description }}</td>
-                        <td>{{ $idea->status }}</td>
+                        <td class="font-italic">{{ $idea->status }}</td>
                         <td>{{ $idea->created_at }}</td>
                         <td>
                             @if ($idea->status === 'Soumise')
@@ -55,7 +55,7 @@
                 @endforeach
             </table>
         @else
-            <div class="mb-3">Vous n'avez encore eu aucune idée ...</div>
+            <div class="my-4">Vous n'avez encore eu aucune idée ...</div>
         @endif
         <a href="{{ route('ideas.create') }}" class="btn btn-primary">+ Soumettre une idée</a>
     </div>
